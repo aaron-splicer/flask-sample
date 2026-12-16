@@ -1,0 +1,23 @@
+name: Validate
+on:
+  push:
+    branches-ignore: ['*-generated']
+    paths-ignore: ['.*/**', 'Dockerfile*', '**.md']
+jobs:
+  build:
+    name: Compile / build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+        timeout-minutes: 5
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+        timeout-minutes: 5
+      - name: Compile Python
+        run: python -m py_compile app.py
+        timeout-minutes: 5
